@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Economics of a GPU Cluster | 10,000 H100s</title>
+    <meta name="description"
+        content="An interactive breakdown of the $497M investment required to build a 10,000 GPU training cluster">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <p class="eyebrow">Infrastructure Economics</p>
+                <h1 class="title">The True Cost of a<br><span class="highlight">10,000 GPU Cluster</span></h1>
+                <p class="subtitle">A complete financial breakdown of building and operating a hyperscale AI training
+                    facility capable of training frontier models.</p>
+            </div>
+
+            <div class="assumptions-panel">
+                <h3 class="assumptions-title">Key Assumptions</h3>
+                <div class="assumptions-grid">
+                    <div class="assumption">
+                        <span class="assumption-value">10,000</span>
+                        <span class="assumption-label">NVIDIA H100 GPUs</span>
+                    </div>
+                    <div class="assumption">
+                        <span class="assumption-value">1,250</span>
+                        <span class="assumption-label">HGX Compute Nodes</span>
+                    </div>
+                    <div class="assumption">
+                        <span class="assumption-value">18 MW</span>
+                        <span class="assumption-label">Power Capacity</span>
+                    </div>
+                    <div class="assumption">
+                        <span class="assumption-value">1.2</span>
+                        <span class="assumption-label">Power Usage Effectiveness</span>
+                    </div>
+                    <div class="assumption">
+                        <span class="assumption-value">$0.07</span>
+                        <span class="assumption-label">Per kWh (blended)</span>
+                    </div>
+                    <div class="assumption">
+                        <span class="assumption-value">3 Years</span>
+                        <span class="assumption-label">Depreciation Cycle</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sankey Diagram Section -->
+        <section class="sankey-section">
+            <div class="sankey-header">
+                <h2>Where Every Dollar Goes</h2>
+                <p>A <strong>$732 million</strong> capital investment broken down into every component.</p>
+            </div>
+
+            <div class="sankey-container" id="sankeyContainer">
+                <svg id="sankeyDiagram" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet">
+                    <!-- Will be populated by JavaScript -->
+                </svg>
+            </div>
+
+            <!-- Tooltip -->
+            <div class="tooltip" id="tooltip">
+                <div class="tooltip-title"></div>
+                <div class="tooltip-amount"></div>
+                <div class="tooltip-percent"></div>
+                <div class="tooltip-description"></div>
+            </div>
+        </section>
+
+        <!-- Detail Cards Section -->
+        <section class="detail-section">
+            <h2 class="section-title">Detailed Breakdown by Category</h2>
+
+            <div class="category-cards" id="categoryCards">
+                <!-- Compute Hardware Card -->
+                <div class="category-card" data-category="hardware">
+                    <div class="card-header">
+                        <div class="card-icon hardware-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <line x1="9" y1="2" x2="9" y2="4" />
+                                <line x1="15" y1="2" x2="15" y2="4" />
+                                <line x1="9" y1="20" x2="9" y2="22" />
+                                <line x1="15" y1="20" x2="15" y2="22" />
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <h3>Compute Hardware</h3>
+                            <span class="card-amount">$400M</span>
+                        </div>
+                        <span class="card-percent">54.6%</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">GPU Complex (8× H100 SXM5/node)</span>
+                                <span class="breakdown-amount">$275,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 69%"></div>
+                            </div>
+                            <p class="breakdown-detail">1,250 nodes × $220k avg. Includes NVLink switch fabric on
+                                baseboard. HBM3 memory is supply-constrained.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">OEM Integration & Markup</span>
+                                <span class="breakdown-amount">$50,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 12.5%"></div>
+                            </div>
+                            <p class="breakdown-detail">Dell, Supermicro, HPE markup for assembly, testing, warranty.
+                                ~$40k per node.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Network Interface Cards</span>
+                                <span class="breakdown-amount">$37,500,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 9.4%"></div>
+                            </div>
+                            <p class="breakdown-detail">10× ConnectX-7 (400G) per node. 8 compute + 2 management NICs @
+                                $12k avg.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">CPUs, Memory & Local Storage</span>
+                                <span class="breakdown-amount">$37,500,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 9.4%"></div>
+                            </div>
+                            <p class="breakdown-detail">Dual Xeon/EPYC + 2TB DDR5 + 30TB Gen5 NVMe per node. $30k
+                                combined.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Facility Construction Card -->
+                <div class="category-card" data-category="building">
+                    <div class="card-header">
+                        <div class="card-icon building-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 21h18" />
+                                <path d="M5 21V7l8-4v18" />
+                                <path d="M19 21V11l-6-4" />
+                                <path d="M9 9v.01" />
+                                <path d="M9 12v.01" />
+                                <path d="M9 15v.01" />
+                                <path d="M9 18v.01" />
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <h3>Facility Construction</h3>
+                            <span class="card-amount">$270M</span>
+                        </div>
+                        <span class="card-percent">36.9%</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="opex-note">AI-optimized construction costs $15-20M per MW—70% of silicon cost. The
+                            facility is now the bottleneck.</p>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Shell & MEP Systems</span>
+                                <span class="breakdown-amount">$200,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 74%"></div>
+                            </div>
+                            <p class="breakdown-detail">18MW data hall. Reinforced floors (3,000+ lb racks), 40ft
+                                ceilings, specialized piping for CDUs.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Direct-to-Chip Liquid Cooling</span>
+                                <span class="breakdown-amount">$40,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 15%"></div>
+                            </div>
+                            <p class="breakdown-detail">CDUs, manifolds, cold plates. Captures 70-80% of heat. Enables
+                                40-100kW per rack.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Electrical Distribution</span>
+                                <span class="breakdown-amount">$20,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 7.4%"></div>
+                            </div>
+                            <p class="breakdown-detail">Busways, PDUs, panels. Medium voltage distribution throughout
+                                facility.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Security & Access</span>
+                                <span class="breakdown-amount">$10,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 3.7%"></div>
+                            </div>
+                            <p class="breakdown-detail">Cameras, biometrics, man traps. Physical security for
+                                billion-dollar assets.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Networking Card -->
+                <div class="category-card" data-category="power">
+                    <div class="card-header">
+                        <div class="card-icon power-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="8" x2="12" y2="12" />
+                                <line x1="12" y1="12" x2="16" y2="12" />
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <h3>Networking Fabric</h3>
+                            <span class="card-amount">$45M</span>
+                        </div>
+                        <span class="card-percent">6.1%</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="opex-note">The network is part of the computer. InfiniBand is mandatory for 900 GB/s
+                            GPU-to-GPU bandwidth.</p>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Quantum-2 IB Switches</span>
+                                <span class="breakdown-amount">$25,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 56%"></div>
+                            </div>
+                            <p class="breakdown-detail">600-800 QM9700 switches @ $35k avg. 3-tier fat-tree topology for
+                                full bisection bandwidth.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Cabling & Optics</span>
+                                <span class="breakdown-amount">$20,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 44%"></div>
+                            </div>
+                            <p class="breakdown-detail">20,000+ links. OSFP transceivers ($500-1000 each), AOC/DAC
+                                cables. Often underestimated.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Site Infrastructure Card -->
+                <div class="category-card" data-category="cooling">
+                    <div class="card-header">
+                        <div class="card-icon cooling-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <h3>Site Infrastructure</h3>
+                            <span class="card-amount">$12M</span>
+                        </div>
+                        <span class="card-percent">1.6%</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="opex-note">Power availability—not land—is the constraint. Substation queue times
+                            dictate project timelines.</p>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">50 MVA Substation</span>
+                                <span class="breakdown-amount">$8,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 67%"></div>
+                            </div>
+                            <p class="breakdown-detail">Dedicated 69kV→12.47kV. 18-36 month utility queue for >10MW
+                                loads. The real project bottleneck.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Land Acquisition</span>
+                                <span class="breakdown-amount">$2,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 17%"></div>
+                            </div>
+                            <p class="breakdown-detail">20 acres industrial in Phoenix @ $244k/acre. Near power and
+                                fiber routes. Zoned for industrial.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Fiber Connectivity</span>
+                                <span class="breakdown-amount">$2,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 17%"></div>
+                            </div>
+                            <p class="breakdown-detail">Diverse paths to two carrier hotels. 400G uplinks. Meet-me room
+                                build.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Storage Card -->
+                <div class="category-card" data-category="operations">
+                    <div class="card-header">
+                        <div class="card-icon operations-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <ellipse cx="12" cy="6" rx="8" ry="3" />
+                                <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" />
+                                <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <h3>Storage</h3>
+                            <span class="card-amount">$5M</span>
+                        </div>
+                        <span class="card-percent">0.7%</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="opex-note">Storage is optimized for speed (TB/s), not capacity (PB). If checkpointing
+                            is slow, GPUs sit idle.</p>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">10 PB NVMe Parallel FS</span>
+                                <span class="breakdown-amount">$4,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 80%"></div>
+                            </div>
+                            <p class="breakdown-detail">Lustre/GPFS @ $250k/PB. QLC flash with software endurance.
+                                Checkpoint 10TB in ~30 seconds.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Metadata & Caching Tier</span>
+                                <span class="breakdown-amount">$1,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 20%"></div>
+                            </div>
+                            <p class="breakdown-detail">High-IOPS SSD tier for small files. Critical for dataset loading
+                                and model weights.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Considerations Card -->
+                <div class="category-card" data-category="other">
+                    <div class="card-header">
+                        <div class="card-icon other-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 16v-4" />
+                                <path d="M12 8h.01" />
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <h3>Hidden CAPEX Multipliers</h3>
+                            <span class="card-amount">Not in $732M</span>
+                        </div>
+                        <span class="card-percent">+15-25%</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Cost of Capital</span>
+                                <span class="breakdown-amount">$6,000,000+</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 40%"></div>
+                            </div>
+                            <p class="breakdown-detail">50% deposit ($200M) locked for 6mo during chip lead time. At 6%
+                                cost of capital = $6M lost.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Pre-Payment Requirements</span>
+                                <span class="breakdown-amount">$200,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 80%"></div>
+                            </div>
+                            <p class="breakdown-detail">30-50% deposit required on hardware orders. Significant working
+                                capital drag.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Rapid Depreciation</span>
+                                <span class="breakdown-amount">$133M/year</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 70%"></div>
+                            </div>
+                            <p class="breakdown-detail">3-year amortization (not 5). Blackwell eclipses Hopper in
+                                2025-26, crushing resale.</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span class="breakdown-name">Backup Power</span>
+                                <span class="breakdown-amount">$4,000,000</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill" style="width: 25%"></div>
+                            </div>
+                            <p class="breakdown-detail">10× Cat 3516 diesel generators (2MW each) @ $400k. N+1
+                                redundancy required.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Annual Operations Section -->
+        <section class="annual-section">
+            <h2 class="section-title">Annual Operating Expenses</h2>
+            <p class="section-subtitle">The recurring burn rate. Note: Software licensing exceeds energy costs by
+                3.5×—the largest OPEX surprise.</p>
+
+            <div class="annual-grid">
+                <div class="annual-card" style="border-left: 3px solid #E07A5F;">
+                    <div class="annual-header">
+                        <span class="annual-icon">💻</span>
+                        <span class="annual-label">Software Licensing</span>
+                    </div>
+                    <div class="annual-amount">$37,500,000</div>
+                    <div class="annual-detail">NVIDIA AI Enterprise @ $4,500/GPU/year × 10,000 (with 17% volume
+                        discount). The "silent killer" of AI economics.</div>
+                </div>
+                <div class="annual-card">
+                    <div class="annual-header">
+                        <span class="annual-icon">⚡</span>
+                        <span class="annual-label">Electricity</span>
+                    </div>
+                    <div class="annual-amount">$10,500,000</div>
+                    <div class="annual-detail">17 MW continuous × 8,760 hrs × $0.07/kWh blended (SRP E-65/E-66 tariff).
+                        Interruptible rates can save 10-20%.</div>
+                </div>
+                <div class="annual-card">
+                    <div class="annual-header">
+                        <span class="annual-icon">�</span>
+                        <span class="annual-label">Personnel</span>
+                    </div>
+                    <div class="annual-amount">$5,000,000</div>
+                    <div class="annual-detail">25-30 FTEs: 24/7 NOC, critical facilities, security, IT ops. Fully loaded
+                        cost.</div>
+                </div>
+                <div class="annual-card">
+                    <div class="annual-header">
+                        <span class="annual-icon">�</span>
+                        <span class="annual-label">Other Ops</span>
+                    </div>
+                    <div class="annual-amount">$2,000,000</div>
+                    <div class="annual-detail">H100 failure rate <1% /year (~100 GPUs). Maintenance, insurance, property
+                            tax, water.</div>
+                    </div>
+                </div>
+
+                <div class="annual-total">
+                    <span class="annual-total-label">Total Annual OpEx</span>
+                    <span class="annual-total-amount">~$55,000,000/year</span>
+                </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Data compiled from comprehensive research analysis and industry reports. Costs reflect Q1 2026
+                market rates.</p>
+            <p class="footer-note">This is an educational visualization. Actual costs vary significantly by location,
+                vendor relationships, and market conditions.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
